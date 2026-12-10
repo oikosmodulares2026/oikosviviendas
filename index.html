@@ -2159,11 +2159,13 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')c();});})();
 <script>
 (function(){
   var v=document.getElementById('visorPlano'),l=v.querySelector('.lienzo'),im=l.querySelector('img'),
-      t=v.querySelector('h3'),p=v.querySelector('p');
+      t=v.querySelector('h3'),p=v.querySelector('p'),pos=0;
   function ajustar(){l.classList.remove('zoom');im.style.width='';p.textContent='Toca el plano para ampliarlo';}
-  function abrir(src,modelo){ajustar();im.src=src;im.alt='Plano del '+modelo;t.textContent=modelo+' · Plano';
+  function abrir(src,modelo){pos=window.scrollY;ajustar();im.src=src;im.alt='Plano del '+modelo;t.textContent=modelo+' · Plano';
     v.classList.add('abierto');document.body.style.overflow='hidden';history.pushState({visor:1},'');}
-  function ocultar(){v.classList.remove('abierto');document.body.style.overflow='';}
+  function volver(){window.scrollTo({top:pos,behavior:'instant'});}
+  function ocultar(){if(!v.classList.contains('abierto'))return;v.classList.remove('abierto');document.body.style.overflow='';
+    volver();setTimeout(volver,60);}
   function cerrar(){if(history.state&&history.state.visor)history.back();else ocultar();}
   window.addEventListener('popstate',ocultar);
   v.querySelector('button').onclick=cerrar;
